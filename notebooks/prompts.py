@@ -11,7 +11,7 @@ SUMMARY_TEMPLATE = """Question: {query}
 Excerpts:
 {context}
 
-Write a concise, factual summary (max 150 words) answering the question, with citations like [2608.20316v1 p.3]."""
+Write a concise, factual summary (max 150 words) answering the question, with citations like [2608.20316v1]."""
 
 # v1: plain
 BUSINESS_V1 = """Rewrite the technical summary below for a non-technical business reader. Keep citations.
@@ -39,10 +39,10 @@ Technical summary:
 BUSINESS_V3 = """You are a KPMG technology advisor briefing a client executive.
 Using ONLY the technical summary, write the five sections shown in the example.
 
-Example summary: A router picks the cheapest LLM that can answer each query, cutting cost 40% with <2% accuracy loss [X p.1].
+Example summary: A router picks the cheapest LLM that can answer each query, cutting cost 40% with <2% accuracy loss [X].
 Example output:
-**What it is:** A system that sends each question to the cheapest AI model able to answer it [X p.1].
-**Why it matters:** AI usage costs grow quickly; routing lowers them without a visible quality drop [X p.1].
+**What it is:** A system that sends each question to the cheapest AI model able to answer it [X].
+**Why it matters:** AI usage costs grow quickly; routing lowers them without a visible quality drop [X].
 **Business implications:** Teams can scale AI tools while holding spend down.
 **Risks & limits:** Savings were measured on benchmarks, not on our own workloads.
 **Suggested next step:** Pilot routing on one internal use case and track cost and quality.

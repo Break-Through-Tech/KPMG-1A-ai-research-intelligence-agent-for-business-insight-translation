@@ -2,7 +2,11 @@ import streamlit as st
 import json
 from pathlib import Path
 from pipeline import answer
+from backend import RAG_agent
 from prompts import BUSINESS_VARIANTS
+
+if 'agent' not in st.session_state:
+    st.session_state['agent'] = RAG_agent()
 
 # Set up the webpage layout
 st.set_page_config(page_title="KPMG AI Research Agent", page_icon="📊", layout="wide")
@@ -15,8 +19,6 @@ variant_choice = st.sidebar.selectbox(
     index=1,
     help="v1 = plain, v2 = 5-section advisor memo, v3 = few-shot structured"
 )
-k_chunks = st.sidebar.slider("Number of Chunks to Retrieve", min_value=2, max_value=6, value=4)
-use_rerank = st.sidebar.toggle("Enable Cross-Encoder Reranking", value=True)
 
 # Main Canvas
 st.title("KPMG AI Research Intelligence Agent")
@@ -30,8 +32,8 @@ run_button = st.button("Generate Briefing", type="primary")
 if run_button and query:
     with st.spinner("Searching ChromaDB and generating KPMG memo..."):
         # Call your teammate's backend function
-        result = answer(query=query, k=k_chunks, rerank=use_rerank, variant=variant_choice, business=True)
-
+        result = st.session_state.agent.answer(query=query, variant=variant_choice)
+        print("Done")
         # Create two columns for the dashboard
         col_main, col_audit = st.columns([7, 5])
 
@@ -56,6 +58,6 @@ if run_button and query:
 
             st.write("### Retrieved Sources (ChromaDB)")
             # Iterate through the sources returned by retrieval.py
-            for doc_id, page, score in result["sources"]:
-                with st.expander(f"📄 {doc_id} (Page {page}) — Match: {score:.3f}"):
+            for doc_id in result["sources"]:
+                with st.expander(f"📄 {doc_id}"):
                     st.write("Source verified in vector database.")
