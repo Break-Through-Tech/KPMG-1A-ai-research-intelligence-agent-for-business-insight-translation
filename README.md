@@ -50,6 +50,8 @@ The project has been designed to run locally on a uvicorn server using streamlit
 ```
 streamlit run app.py
 ```
+### 5. Running evaluation pipeline (Optional)
+
 ---
 
 ## 🏗️ **Project Overview**
