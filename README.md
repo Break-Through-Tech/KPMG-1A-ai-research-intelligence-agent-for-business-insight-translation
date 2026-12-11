@@ -1,6 +1,4 @@
-# AI Studio Challenge Project Title
-
-> 💡 **Note for the team:** This is just a template. Update the above title with your AI Studio Challenge Project name. Remove all guidance notes and example text in this template and populate this README with your own content. You can work on this README throughout AI Studio, and get feedback from your AI Studio Coach and Challenge Advisor before finalizing it.  
+# AI Research Intelligence Agent for Business Insight Translation
 
 ---
 
@@ -8,37 +6,50 @@
 
 **Example:**
 
-| Name             | GitHub Handle | Contribution                                                             |
-|------------------|---------------|--------------------------------------------------------------------------|
-| Taylor Nguyen    | @taylornguyen | Data exploration, visualization, overall project coordination            |
-| Jordan Ramirez   | @jramirez     | Data collection, exploratory data analysis (EDA), dataset documentation  |
-| Amina Hassan     | @aminahassan  | Data preprocessing, feature engineering, data validation                 |
-| Priya Mehta      | @pmehta       | Model selection, hyperparameter tuning, model training and optimization  |
-| Chris Park       | @chrispark    | Model evaluation, performance analysis, results interpretation           |
+| Name             | GitHub Handle   | Contribution                                                                 |
+|------------------|-----------------|------------------------------------------------------------------------------|
+| Sidney Wai       | @sidesbutgithub | Backend, Data Preparation, Pipeline Engineering overall project coordination |
+| Caitlyn Kim      | @caitlynahrikim | Data exloration, dataset documentation, Chunking                             |
+| Arjun Haldiya    | @ArjunHaldiya   | Exploratory data analysis (EDA), Prompt engineering                          |
+| Chris Baffour    | @ChrisBaffour   | Frontend, Ideation                                                           |
 
 ---
 
 ## 🎯 **Project Highlights**
 
-**Example:**
-
-- Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
-- Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
-- Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
-- Implemented `[specific methodology]` to address industry constraints or expectations.
+- Developed a Retrieval Augmented Generation (RAG) tool using Langchain and Streamlit to synthesize buisness insights from AI research papers
+- Achieved 100% Evidence@k and 0.93 MRR (Mean Reciprocal Rank), demonstrating accuracy and reliability of the model for KPMG users
+- Summarized paper insights with citations to allow for human-in-loop review and accountability
+- Generated actionable buisness plans to inform buisness decisions at KPMG
+- Made chain components fully intechangeable to allow for easy scaling or adaptation as specific business needs vary
 
 ---
 
 ## 👩🏽‍💻 **Setup and Installation**
 
-**Provide step-by-step instructions so someone else can run your code and reproduce your results. Depending on your setup, include:**
-
-* How to clone the repository
-* How to install dependencies
-* How to set up the environment
-* How to access the dataset(s)
-* How to run the notebook or scripts
-
+### 1. Installation
+Clone the repository
+```
+git clone https://github.com/Break-Through-Tech/KPMG-1A-ai-research-intelligence-agent-for-business-insight-translation.git KPMG-AI-Agent
+```
+### 2. Install dependencies
+Create and activate virtual environment to store dependencies (activate command may differ with python version)  
+You will have to reactive the virtual environment whenever you want to run the project
+```
+python -m venv ./.venv
+source ./.venv/Scripts/activate
+```
+Install project dependencies
+```
+pip install -r requirements.txt
+```
+### 3. Setting up environment variables
+Create a file named `.env`, add a Google API key in the file as `GOOGLE_API_KEY=<your api key>`
+### 4. Running the web app
+The project has been designed to run locally on a uvicorn server using streamlit, run the following command in terminal from root dir of project.
+```
+streamlit run app.py
+```
 ---
 
 ## 🏗️ **Project Overview**

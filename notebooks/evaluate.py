@@ -16,7 +16,7 @@ from prompts import BUSINESS_VARIANTS
 from retrieval import retrieve, short_id
 from summarize import business_translate, summarize
 
-EVAL_DIR = DATA_DIR / "eval"
+EVAL_DIR = "./eval"
 BENCHMARK = EVAL_DIR / "benchmark.json"
 CACHE = EVAL_DIR / "cache.json"
 SECTIONS = ("What it is", "Why it matters", "Business implications", "Risks", "Suggested next step")
