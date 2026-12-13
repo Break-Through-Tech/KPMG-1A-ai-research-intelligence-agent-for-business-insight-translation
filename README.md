@@ -85,8 +85,9 @@ streamlit run app.py
 - **Chunking.** Final setting: fixed 1,000-character chunks with 200 overlap, which gives 499 chunks (485 before the spacing fix). We also tried section-aware splitting on common headings (Introduction, Conclusion) and sentence-based splitting. Neither beat fixed windows, and 500-character chunks were clearly worse (MRR 0.74 vs 0.90).
 - **Indexing.** Chunks are embedded with `all-MiniLM-L6-v2` and stored in ChromaDB, which also keeps the metadata tags.
  
-![Effect of the extraction fix on average token length](docs/extraction_fix.png)
- 
+<img width="1200" height="704" alt="extraction_fix" src="https://github.com/user-attachments/assets/6d10a96d-4d6f-4678-a918-26ed60fab45e" />
+
+
 ### Insights from EDA
  
 - **Unstructured text is messy.** Word merging varied a lot by paper, with average token length as high as 9.3 characters before the fix, against about 5 afterward.
