@@ -9,7 +9,7 @@
 | Name             | GitHub Handle   | Contribution                                                                 |
 |------------------|-----------------|------------------------------------------------------------------------------|
 | Sidney Wai       | @sidesbutgithub | Backend, Data Preparation, Pipeline Engineering overall project coordination |
-| Caitlyn Kim      | @caitlynahrikim | Data exloration, dataset documentation, Chunking                             |
+| Caitlyn Kim      | @caitlynahrikim | Data Exploration, Dataset Documentation, Chunking                             |
 | Arjun Haldiya    | @ArjunHaldiya   | Exploratory data analysis (EDA), Prompt engineering                          |
 | Chris Baffour    | @ChrisBaffour   | Frontend, Ideation                                                           |
 
