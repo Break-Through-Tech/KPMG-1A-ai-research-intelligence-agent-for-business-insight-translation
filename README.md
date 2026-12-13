@@ -80,28 +80,28 @@ streamlit run app.py
  
 ### Preprocessing approach
  
-- **Parsing and metadata.** We extract text page by page, so every chunk keeps its paper ID and page number for citations such as `[2608.20316v1 p.3]`. We also checked the average length of standard research sections (Methods, Results, Limitations) to guide chunk design.
-- **Fixing vanishing spaces.** The default PDF extraction merged adjacent words in several papers (for example "AdamFisch?,ShubhenduTrivedi"). Loosening the word-spacing setting (`x_tolerance` from 3 to 1.5) restored normal spacing.
-- **Chunking.** Final setting: fixed 1,000-character chunks with 200 overlap, which gives 499 chunks (485 before the spacing fix). We also tried section-aware splitting on common headings (Introduction, Conclusion) and sentence-based splitting. Neither beat fixed windows, and 500-character chunks were clearly worse (MRR 0.74 vs 0.90).
-- **Indexing.** Chunks are embedded with `all-MiniLM-L6-v2` and stored in ChromaDB, which also keeps the metadata tags.
+- **Parsing and metadata:** We extract text page by page, so every chunk keeps its paper ID and page number for citations such as `[2608.20316v1 p.3]`. We also checked the average length of standard research sections (Methods, Results, Limitations) to guide chunk design.
+- **Fixing vanishing spaces:** The default PDF extraction merged adjacent words in several papers. Loosening the word-spacing setting (`x_tolerance` from 3 to 1.5) restored normal spacing.
+- **Chunking:** Final setting: fixed 1,000-character chunks with 200 overlap, which gives 499 chunks (485 before the spacing fix). We also tried section-aware splitting on common headings (Introduction, Conclusion) and sentence-based splitting. Neither beat fixed windows, and 500-character chunks were clearly worse (MRR 0.74 vs 0.90).
+- **Indexing:** Chunks are embedded with `all-MiniLM-L6-v2` and stored in ChromaDB, which also keeps the metadata tags.
  
 <img width="1200" height="704" alt="extraction_fix" src="https://github.com/user-attachments/assets/6d10a96d-4d6f-4678-a918-26ed60fab45e" />
 
 
 ### Insights from EDA
  
-- **Unstructured text is messy.** Word merging varied a lot by paper, with average token length as high as 9.3 characters before the fix, against about 5 afterward.
-- **Cleaner text helped generation.** Mean LLM-judge faithfulness rose from 2.93 to 3.93 (1 to 5) after the fix. This comes from a small, noisy judge and a single run, so treat it as encouraging, not confirmed.
-- **Papers are uneven in length.** They range from 9 pages (65 chunks) to 28 pages (121 chunks), so some papers contribute far more chunks to the index.
-- **The papers are topically distinct.** The right paper is easy to find, so document-level recall hit 100% for every configuration. A stricter chunk-level check (the passage must come from the right paper and contain a key phrase) was needed to compare settings.
+- **Unstructured text is messy:** Word merging varied a lot by paper, with average token length as high as 9.3 characters before the fix, against about 5 afterward.
+- **Cleaner text helped generation:** Mean LLM-judge faithfulness rose from 2.93 to 3.93 (1 to 5) after the fix. This comes from a small, noisy judge and a single run, so treat it as encouraging, not confirmed.
+- **Papers are uneven in length:** They range from 9 pages (65 chunks) to 28 pages (121 chunks), so some papers contribute far more chunks to the index.
+- **The papers are topically distinct:** The right paper is easy to find, so document-level recall hit 100% for every configuration. A stricter chunk-level check (the passage must come from the right paper and contain a key phrase) was needed to compare settings.
 
  
 ### Challenges and assumptions
  
-- **Small corpus.** Five papers means results are indicative, not statistically robust. Scaling is listed under Next Steps.
-- **Topic coverage.** Some of our 25 persona questions (for example RAG chunking and reranking) fall outside the five papers' topics, so we expect the tool to correctly answer "Not found" for them.
-- **Text only.** Equations, tables, and figures are flattened to plain text.
-- **Preprints.** arXiv papers are not necessarily peer reviewed, so findings should be framed as early research.
+- **Small corpus:** Five papers means results are indicative, not statistically robust. Scaling is listed under Next Steps.
+- **Topic coverage:** Some of our 25 persona questions (for example RAG chunking and reranking) fall outside the five papers' topics, so we expect the tool to correctly answer "Not found" for them.
+- **Text only:** Equations, tables, and figures are flattened to plain text.
+- **Preprints:** arXiv papers are not necessarily peer reviewed, so findings should be framed as early research.
  
 *Reproduce with `python notebooks/data_ingestion.py`. Full details are in [`docs/evaluation_findings.md`](docs/evaluation_findings.md).*
 
