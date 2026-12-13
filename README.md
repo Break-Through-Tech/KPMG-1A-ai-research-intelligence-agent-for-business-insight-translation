@@ -106,11 +106,14 @@ streamlit run app.py
 
 ## 🚀 **Next Steps**
 
-**You might consider addressing the following (as applicable):**
 
-* What are some of the limitations of your model?
-* What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
+Future iterations of our RAG prototype can be developed in the following areas to build on our current prototype and prepare it for wider enterprise deployment at KPMG:
+
+- **Scale to More Sources:** Increase the number of papers in the knowledge base from the initial 5 arXiv papers to larger research repositories, internal KPMG whitepapers, and automated feeds of newly published AI literature.
+- **Additional User Personas & Prompt Variants:** Add custom prompt templates and output formats for various KPMG user personas (e.g., tax, audit, risk & compliance, sector-specific consulting teams).
+- **Automated Critic Loops:** Add a second LLM to review the briefing that has been generated and provide the user with feedback on whether it is accurate, complete, and follows KPMG guidelines.
+- **More Advanced Generation Models & Deployment Options:** Compare larger frontier models with smaller local models, and explore the tradeoff between cloud deployment and self-hosted deployment, considering inference speed, cost, and enterprise data privacy.
+- **Frontend & Feedback Integration:** Integrate the Human-in-the-Loop review sliders from the Streamlit dashboard with persistent storage (`results.csv`) for continued evaluation tracking, and display complete retrieved chunk excerpts within the audit trail expanders.
 
 ---
 
